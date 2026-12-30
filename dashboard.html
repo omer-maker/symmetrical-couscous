@@ -1,0 +1,508 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Smart Green Hydrogen Live Dashboard – Real-time sensor monitoring with ESP32 and Firebase." />
+  <title>Dashboard | Smart Green Hydrogen</title>
+  <link rel="icon" type="image/png" href="LOGO/main-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:title" content="Smart Green Hydrogen" />
+  <meta property="og:description" content="Clean Energy for a Better Future — Using IoT to monitor and control green hydrogen production safely." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+
+</head>
+<body>
+
+<!-- Loading -->
+<div id="loading-screen" aria-hidden="true">
+  <div class="loading-logo"><i class="fas fa-gauge-high fa-spin"></i></div>
+  <div class="loading-text">Loading Dashboard...</div>
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+</div>
+
+<!-- Emergency Overlay -->
+<div id="emergency-overlay" role="alertdialog" aria-label="Emergency Alert" aria-live="assertive">
+  <div class="emergency-icon">🚨</div>
+  <div class="emergency-title">⚠ EMERGENCY ALERT</div>
+  <div class="emergency-msg">Danger detected — check sensors immediately!</div>
+  <button class="emergency-dismiss" id="emergency-dismiss" onclick="document.getElementById('emergency-overlay').classList.remove('show')">
+    <i class="fas fa-times-circle"></i> Dismiss Alert
+  </button>
+</div>
+
+<!-- Nav -->
+<nav id="main-nav">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo" style="display: flex; align-items: center;">
+      <img src="LOGO/main-logo.png" alt="Smart Green Hydrogen Logo" style="height: 55px; width: auto; margin-right: 10px;" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="about.html" data-i18n="nav_about">About</a></li>
+      <li><a href="dashboard.html" class="active" data-i18n="nav_dashboard">Dashboard</a></li>
+      <li><a href="components.html" data-i18n="nav_components">Components</a></li>
+      <li><a href="research.html" data-i18n="nav_research">Research</a></li>
+      <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button class="nav-btn lang-btn" id="lang-toggle" aria-label="Switch Language">AR</button>
+      <button class="nav-btn" id="theme-toggle" aria-label="Toggle Dark Mode"><i class="fas fa-moon theme-icon"></i></button>
+      <button class="hamburger" id="hamburger-btn" aria-label="Open Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div id="mobile-nav-menu">
+  <a href="index.html"><i class="fas fa-home"></i> <span data-i18n="nav_home">Home</span></a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> <span data-i18n="nav_about">About</span></a>
+  <a href="dashboard.html" class="active"><i class="fas fa-gauge-high"></i> <span data-i18n="nav_dashboard">Dashboard</span></a>
+  <a href="components.html"><i class="fas fa-microchip"></i> <span data-i18n="nav_components">Components</span></a>
+  <a href="research.html"><i class="fas fa-flask"></i> <span data-i18n="nav_research">Research</span></a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> <span data-i18n="nav_contact">Contact</span></a>
+</div>
+
+<div class="page-content">
+      <div class="page-banner" style="padding:3rem 0 2.5rem;">
+    <h1><i class="fas fa-gauge-high" style="color:var(--primary)"></i> <span data-i18n="nav_dashboard">Live Dashboard</span></h1>
+    <p data-i18n="dash_subtitle">Real-time sensor monitoring from ESP32 via Firebase</p>
+    <div class="breadcrumb"><a href="index.html" data-i18n="nav_home">Home</a><i class="fas fa-chevron-right"></i><span data-i18n="nav_dashboard">Dashboard</span></div>
+  </div>
+
+  <section class="dashboard-section">
+    <div class="container">
+
+      <!-- Dashboard Header -->
+      <div class="dashboard-header">
+        <h2><i class="fas fa-gauge-high"></i> <span data-i18n="dash_monitor">Sensor Monitor</span></h2>
+        <div class="dashboard-meta">
+          <span><i class="fas fa-clock"></i> <span id="current-time">--:--:--</span></span>
+          <span><i class="fas fa-sync-alt"></i> Updates: <span id="update-count">0</span></span>
+        </div>
+      </div>
+
+      <!-- Status Bar -->
+      <div class="status-bar" role="status" aria-live="polite">
+        <div class="status-item">
+          <div class="status-dot warning" id="esp32-conn-dot"></div>
+          <span class="status-label">ESP32:</span>
+          <span class="status-value" id="esp32-status">
+            <span class="badge badge-orange"><span class="badge-dot"></span> Waiting for ESP32 stream</span>
+          </span>
+        </div>
+        <div class="status-item">
+          <div class="status-dot online"></div>
+          <span class="status-label">Firebase:</span>
+          <span class="status-value" id="firebase-status">
+            <span class="badge badge-green"><span class="badge-dot"></span> Live</span>
+          </span>
+        </div>
+        <div class="status-item">
+          <div class="status-dot warning" id="system-conn-dot"></div>
+          <span class="status-label">State:</span>
+          <span id="system-status">
+            <span class="badge badge-orange"><span class="badge-dot"></span> Waiting for ESP32 stream</span>
+          </span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Alert Reason:</span>
+          <span id="alert-reason-badge">
+            <span class="badge badge-orange">Waiting for ESP32 stream</span>
+          </span>
+        </div>
+        <div class="status-item" title="Realtime Firebase telemetry listener">
+          <span class="status-label">Telemetry Stream:</span>
+          <span id="telemetry-freshness">
+            <span class="badge badge-orange"><span class="badge-dot"></span> Waiting for ESP32 stream</span>
+          </span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Last update age:</span>
+          <span id="telemetry-age">Waiting for ESP32 stream</span>
+        </div>
+        <div class="status-item" style="margin-left:auto;display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-outline btn-ripple judging-hidden" id="btn-test-alarm" title="Simulate a safety alert" hidden>
+            <i class="fas fa-bell"></i> <span data-i18n="dash_test_alarm">Test Alarm</span>
+          </button>
+          <button class="btn btn-sm btn-primary btn-ripple" id="export-csv">
+            <i class="fas fa-download"></i> <span data-i18n="dash_export">Export CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Diagnostic Alert Banner -->
+      <div id="diagnostic-banner" class="alert alert-warning" role="status" aria-live="polite" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.5rem;padding:0.9rem 1.25rem;border-radius:var(--radius-lg);">
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <i id="diagnostic-icon" class="fas fa-circle-exclamation" style="font-size:1.25rem;"></i>
+          <div>
+            <div style="font-weight:700;font-size:0.95rem;">
+              State: <span id="diagnostic-state">WAITING</span>
+              &nbsp;&middot;&nbsp;
+              Reason: <span id="diagnostic-reason">Waiting for ESP32 stream</span>
+            </div>
+            <div id="diagnostic-detail" style="font-size:0.8rem;opacity:0.85;">Waiting for ESP32 telemetry stream.</div>
+            <div class="diagnostic-metrics">
+              <span>Predictive risk: <strong id="diagnostic-predictive-risk">--</strong></span>
+              <span>MQ-8 slope: <strong id="diagnostic-mq8-slope">—</strong></span>
+              <span>MQ-5 slope: <strong id="diagnostic-mq5-slope">—</strong></span>
+              <span>MQ-8 ETA: <strong id="diagnostic-eta-mq8">—</strong></span>
+              <span>MQ-5 ETA: <strong id="diagnostic-eta-mq5">—</strong></span>
+            </div>
+          </div>
+        </div>
+        <span id="diagnostic-timestamp" style="font-size:0.78rem;font-family:'Courier New',monospace;opacity:0.8;">--:--:--</span>
+      </div>
+
+      <!-- Early Risk Prediction Card -->
+      <div id="prediction-card" class="prediction-card" role="region" aria-label="Early Risk Prediction">
+        <div class="prediction-header">
+          <h3><i class="fas fa-chart-line"></i> Early Risk Prediction</h3>
+          <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <span id="pred-risk-badge"><span class="badge badge-orange"><span class="badge-dot"></span> Waiting for ESP32 stream</span></span>
+            <span style="font-size:0.78rem;color:var(--text-muted);">Reason: <strong id="pred-alert-reason" style="font-family:'Courier New',monospace;">Waiting for ESP32 stream</strong></span>
+            <span style="font-size:0.78rem;color:var(--text-muted);">Predictive risk: <strong id="pred-predictive-risk">--</strong></span>
+          </div>
+        </div>
+        <div class="prediction-grid">
+          <div class="prediction-metric">
+            <div class="prediction-metric-label">MQ-8 Hydrogen · danger at 3600 ADC</div>
+            <div class="prediction-metric-row">
+              <span>Rate of Rise <span class="prediction-metric-val" id="pred-mq8-slope">—</span></span>
+              <span>Time to Danger <span class="prediction-metric-val" id="pred-mq8-eta">—</span></span>
+            </div>
+          </div>
+          <div class="prediction-metric">
+            <div class="prediction-metric-label">MQ-5 Gas · danger at 2400 ADC</div>
+            <div class="prediction-metric-row">
+              <span>Rate of Rise <span class="prediction-metric-val" id="pred-mq5-slope">—</span></span>
+              <span>Time to Danger <span class="prediction-metric-val" id="pred-mq5-eta">—</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Sensor Cards -->
+      <div class="sensor-grid" role="region" aria-label="Sensor Readings">
+
+        <!-- H2 Card (mq8_h2) -->
+        <div class="sensor-card" id="h2-card" style="--sensor-color:linear-gradient(135deg,#00c853,#69f0ae);" aria-label="Hydrogen Level (mq8_h2)" title="MQ-8 H2 Thresholds: Warn >= 2800, Danger >= 3600">
+          <div class="sensor-icon-wrap" style="--sensor-color:linear-gradient(135deg,#00c853,#69f0ae);">
+            <i class="fas fa-fire-flame-curved"></i>
+          </div>
+          <div class="sensor-label" data-i18n="dash_h2">Hydrogen (mq8_h2)</div>
+          <div class="sensor-value" id="h2-value">--<span class="sensor-unit">ADC</span></div>
+          <div class="progress-bar mt-1"><div class="progress-fill" id="h2-bar" style="width:0%"></div></div>
+          <div class="sensor-status safe" id="h2-status">Safe ✓</div>
+          <small style="display:block;margin-top:0.35rem;font-size:0.7rem;color:var(--text-muted);">Warn &ge; 2800 · Danger &ge; 3600</small>
+        </div>
+
+        <!-- Gas Card (mq5_gas) -->
+        <div class="sensor-card" id="gas-card" style="--sensor-color:linear-gradient(135deg,#ff9800,#ffcc02);" aria-label="Gas Level (mq5_gas)" title="MQ-5 Gas Thresholds: Warn >= 1400, Danger >= 2400">
+          <div class="sensor-icon-wrap" style="--sensor-color:linear-gradient(135deg,#ff9800,#ffcc02);">
+            <i class="fas fa-wind"></i>
+          </div>
+          <div class="sensor-label" data-i18n="dash_gas">Gas (mq5_gas)</div>
+          <div class="sensor-value" id="gas-value">--<span class="sensor-unit">ADC</span></div>
+          <div class="progress-bar mt-1"><div class="progress-fill" id="gas-bar" style="width:0%"></div></div>
+          <div class="sensor-status safe" id="gas-status">Safe ✓</div>
+          <small style="display:block;margin-top:0.35rem;font-size:0.7rem;color:var(--text-muted);">Warn &ge; 1400 · Danger &ge; 2400</small>
+        </div>
+
+        <!-- Motion Card (motion_detected) -->
+        <div class="sensor-card" id="motion-card" style="--sensor-color:linear-gradient(135deg,#00897b,#4db6ac);" aria-label="Motion Sensor (motion_detected)">
+          <div class="sensor-icon-wrap" style="--sensor-color:linear-gradient(135deg,#00897b,#4db6ac);">
+            <i class="fas fa-person-walking"></i>
+          </div>
+          <div class="sensor-label">Motion (motion_detected)</div>
+          <div class="sensor-value" id="motion-value" style="font-size:1.3rem;">Clear</div>
+          <div class="progress-bar mt-1"><div class="progress-fill" id="motion-bar" style="width:0%"></div></div>
+          <div class="sensor-status safe" id="motion-status">No Motion</div>
+        </div>
+
+        <!-- Flame Card (flame_on) -->
+        <div class="sensor-card" id="flame-card" style="--sensor-color:linear-gradient(135deg,#b71c1c,#ef5350);" aria-label="Flame Sensor (flame_on)" title="Inverted hardware logic: digital LOW (0) maps to flame_on: true; digital HIGH (1) maps to flame_on: false">
+          <div class="sensor-icon-wrap" style="--sensor-color:linear-gradient(135deg,#b71c1c,#ef5350);">
+            <i class="fas fa-fire"></i>
+          </div>
+          <div class="sensor-label" data-i18n="dash_flame">Flame (flame_on)</div>
+          <div class="sensor-value" id="flame-value" style="font-size:1.3rem;">✅ NO</div>
+          <div class="progress-bar mt-1"><div class="progress-fill" id="flame-bar" style="width:0%"></div></div>
+          <div class="sensor-status safe" id="flame-status">Safe ✓</div>
+          <small style="display:block;margin-top:0.35rem;font-size:0.7rem;color:var(--text-muted);" title="Active-LOW sensor: GPIO LOW (0) = flame_on: true"><i class="fas fa-circle-info"></i> Inverted logic: LOW (0) = Flame ON</small>
+        </div>
+
+        <!-- WiFi Card -->
+        <div class="sensor-card" id="wifi-card" style="--sensor-color:linear-gradient(135deg,#1565c0,#42a5f5);" aria-label="WiFi Signal">
+          <div class="sensor-icon-wrap" style="--sensor-color:linear-gradient(135deg,#1565c0,#42a5f5);">
+            <i class="fas fa-wifi"></i>
+          </div>
+          <div class="sensor-label" data-i18n="dash_wifi">WiFi Signal</div>
+          <div class="sensor-value" id="wifi-value">Not reported</div>
+          <div class="progress-bar mt-1"><div class="progress-fill" id="wifi-bar" style="width:0%"></div></div>
+          <div class="sensor-status safe" id="wifi-pct">--</div>
+        </div>
+
+        <!-- System Status Card -->
+        <div class="sensor-card" style="--sensor-color:linear-gradient(135deg,#00897b,#4db6ac);" aria-label="System Status">
+          <div class="sensor-icon-wrap" style="--sensor-color:linear-gradient(135deg,#00897b,#4db6ac);">
+            <i class="fas fa-circle-check"></i>
+          </div>
+          <div class="sensor-label" data-i18n="dash_system">System Status</div>
+          <div class="sensor-value" id="system-value" style="font-size:1.2rem;">Waiting</div>
+          <div class="progress-bar mt-1"><div class="progress-fill" id="system-bar" style="width:0%;"></div></div>
+          <div class="sensor-status warning" id="system-card-status">Waiting for ESP32 stream</div>
+        </div>
+
+      </div>
+
+      <!-- Circular Gauges -->
+      <div class="gauge-cards-row">
+        <div class="gauge-card animate-on-scroll">
+          <h4 style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;"><i class="fas fa-fire-flame-curved" style="color:var(--primary)"></i> mq8_h2</h4>
+          <div class="gauge-wrap">
+            <div class="gauge-ring" id="h2-gauge">
+              <svg width="90" height="90" viewBox="0 0 90 90">
+                <circle class="gauge-track" cx="45" cy="45" r="37"/>
+                <circle class="gauge-fill" cx="45" cy="45" r="37" stroke-dasharray="232.5" stroke-dashoffset="232.5" stroke="#00c853"/>
+              </svg>
+              <div class="gauge-text"><span class="gauge-val">0</span></div>
+            </div>
+          </div>
+          <div class="gauge-card-label">Hydrogen (MQ-8 · 0–4095)</div>
+        </div>
+
+        <div class="gauge-card animate-on-scroll delay-1">
+          <h4 style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;"><i class="fas fa-wind" style="color:var(--warning)"></i> mq5_gas</h4>
+          <div class="gauge-wrap">
+            <div class="gauge-ring" id="gas-gauge">
+              <svg width="90" height="90" viewBox="0 0 90 90">
+                <circle class="gauge-track" cx="45" cy="45" r="37"/>
+                <circle class="gauge-fill" cx="45" cy="45" r="37" stroke-dasharray="232.5" stroke-dashoffset="232.5" stroke="#ff9800"/>
+              </svg>
+              <div class="gauge-text"><span class="gauge-val">0</span></div>
+            </div>
+          </div>
+          <div class="gauge-card-label">Gas (MQ-5 · 0–4095)</div>
+        </div>
+      </div>
+
+      <!-- Main Charts -->
+      <div class="charts-grid">
+        <div class="chart-card animate-on-scroll">
+          <div class="chart-card-header">
+            <h4><i class="fas fa-chart-line"></i> Sensor History</h4>
+            <div class="chart-time-btns">
+              <button class="chart-time-btn active">Live</button>
+              <button class="chart-time-btn">1m</button>
+              <button class="chart-time-btn">5m</button>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap" style="height:260px;">
+            <canvas id="main-line-chart" aria-label="Sensor history line chart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card animate-on-scroll delay-2">
+          <div class="chart-card-header">
+            <h4><i class="fas fa-chart-pie"></i> Status Distribution</h4>
+          </div>
+          <div class="chart-canvas-wrap" style="height:260px;">
+            <canvas id="status-pie-chart" aria-label="Safety status pie chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second Row Charts -->
+      <div class="charts-grid">
+        <div class="chart-card animate-on-scroll">
+          <div class="chart-card-header">
+            <h4><i class="fas fa-fire-flame-curved" style="color:var(--primary)"></i> mq8_h2 Gauge</h4>
+          </div>
+          <div class="chart-canvas-wrap" style="height:180px;">
+            <canvas id="h2-doughnut-chart" aria-label="Hydrogen doughnut gauge chart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card animate-on-scroll delay-1">
+          <div class="chart-card-header">
+            <h4><i class="fas fa-info-circle" style="color:var(--secondary-light)"></i> Quick Stats</h4>
+          </div>
+          <div style="padding:0.5rem 0;">
+            <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.85rem;">
+              <span style="color:var(--text-muted);">Max mq8_h2 Today</span>
+              <span style="font-weight:600;color:var(--primary);" id="stat-max-h2">0 ADC</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.85rem;">
+              <span style="color:var(--text-muted);">Max mq5_gas Today</span>
+              <span style="font-weight:600;color:var(--warning);" id="stat-max-gas">0 ADC</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.85rem;">
+              <span style="color:var(--text-muted);">Alarms Today</span>
+              <span style="font-weight:600;color:var(--danger);" id="stat-alarms-today">0</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:0.5rem 0;font-size:0.85rem;">
+              <span style="color:var(--text-muted);">Uptime (uptime_ms)</span>
+              <span style="font-weight:600;font-family:'Courier New',monospace;" id="esp32-uptime">00:00:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: ESP32 + Firebase + Alarms -->
+      <div class="dash-bottom-grid">
+
+        <!-- ESP32 Info -->
+        <div class="esp32-card animate-on-scroll">
+          <div class="esp32-header">
+            <div class="esp32-icon"><i class="fas fa-microchip"></i></div>
+            <div class="esp32-info">
+              <h4 data-i18n="dash_esp">ESP32 Info</h4>
+              <p class="text-muted" style="font-size:0.8rem;">Microcontroller Status</p>
+            </div>
+          </div>
+          <div class="esp32-details">
+            <div class="esp32-row"><span class="key">IP Address</span><span class="val" id="esp32-ip">Not reported</span></div>
+            <div class="esp32-row"><span class="key">Device / Project ID</span><span class="val" id="esp32-mac">Waiting for ESP32 stream</span></div>
+            <div class="esp32-row"><span class="key">Telemetry Source</span><span class="val" id="esp32-ssid">Firebase RTDB</span></div>
+            <div class="esp32-row"><span class="key">Signal</span><span class="val" id="esp32-rssi">Not reported</span></div>
+            <div class="esp32-row"><span class="key">Firmware</span><span class="val">Not reported</span></div>
+            <div class="esp32-row"><span class="key">Status</span><span class="val" id="esp32-card-status"><span class="badge badge-orange"><span class="badge-dot"></span> Waiting for ESP32 stream</span></span></div>
+          </div>
+          <div class="judging-hidden" hidden style="display:none;gap:0.4rem;margin-bottom:0.75rem;">
+            <input type="text" id="esp32-ip-input" class="form-control" value="" placeholder="ESP32 IP address" style="padding:0.4rem 0.65rem;font-size:0.8rem;" aria-label="ESP32 IP Address" />
+            <button class="btn btn-sm btn-primary" id="btn-connect-esp32" hidden title="Toggle Live ESP32 Connection">Connect</button>
+          </div>
+          <div class="esp32-actions judging-hidden" hidden style="display:none;">
+            <button class="btn btn-sm btn-outline btn-ripple w-full" id="btn-restart">
+              <i class="fas fa-power-off"></i> Restart ESP32
+            </button>
+            <button class="btn btn-sm btn-outline btn-ripple w-full" id="btn-reconnect">
+              <i class="fas fa-rotate"></i> Reconnect WiFi
+            </button>
+          </div>
+        </div>
+
+        <!-- Firebase Info -->
+        <div class="firebase-card animate-on-scroll delay-1">
+          <div class="firebase-header">
+            <div class="firebase-icon"><i class="fas fa-database"></i></div>
+            <div>
+              <h4 data-i18n="dash_firebase">Firebase Status</h4>
+              <p style="font-size:0.8rem;color:var(--text-muted);">Realtime Database</p>
+            </div>
+          </div>
+          <div class="firebase-stats">
+            <div class="firebase-stat">
+              <span class="num" id="fb-read-count">0</span>
+              <span class="lbl">Reads</span>
+            </div>
+            <div class="firebase-stat">
+              <span class="num" id="fb-write-count">0</span>
+              <span class="lbl">Writes</span>
+            </div>
+          </div>
+          <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.75rem;">
+            <i class="fas fa-clock" style="color:var(--primary)"></i>
+            Last update: <span id="fb-last-update">--</span>
+          </div>
+        </div>
+
+        <!-- State & Alert Transition Log -->
+        <div class="alarm-card animate-on-scroll delay-2">
+          <div class="alarm-header">
+            <h4><i class="fas fa-bell"></i> <span data-i18n="dash_alarm">State &amp; Alert Log</span></h4>
+            <button class="btn btn-sm btn-outline" id="btn-clear-alarms">
+              Clear
+            </button>
+          </div>
+          <div class="alarm-list" id="alarm-list">
+            <div class="alarm-item">
+              <i class="fas fa-check-circle" style="color:var(--primary)"></i>
+              SAFE (NONE) — no transitions yet
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- History Table -->
+      <div class="history-card animate-on-scroll">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:0.5rem;">
+          <h4 style="display:flex;align-items:center;gap:0.5rem;"><i class="fas fa-table" style="color:var(--primary)"></i> <span data-i18n="dash_history">Sensor History</span></h4>
+          <button class="btn btn-sm btn-primary btn-ripple" id="export-csv-bottom">
+            <i class="fas fa-file-csv"></i> Download CSV
+          </button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>mq8_h2</th>
+                <th>mq5_gas</th>
+                <th>Flame</th>
+                <th>Motion</th>
+                <th>State</th>
+                <th>Alert Reason</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody">
+              <tr>
+                <td colspan="7" style="text-align:center;color:var(--text-muted);padding:2rem;">
+                  <i class="fas fa-spinner fa-spin"></i> Waiting for data...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /container -->
+  </section>
+</div><!-- /page-content -->
+
+<!-- Footer -->
+<footer id="main-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-logo"><img src="LOGO/main-logo.png" alt="Smart Green Hydrogen Logo" style="height: 55px; width: auto;" /></div><p><span data-i18n="footer_desc_prefix">A student science project by</span> <span class="team-credit">Omar Hany &amp; Adam Hany</span> <span data-i18n="footer_desc_suffix">exploring the production and monitoring of green hydrogen using IoT.</span></p></div>
+      <div class="footer-col"><h4>Pages</h4><ul class="footer-links"><li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li><li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li><li><a href="components.html"><i class="fas fa-chevron-right"></i> Components</a></li></ul></div>
+      <div class="footer-col"><h4>More</h4><ul class="footer-links"><li><a href="research.html"><i class="fas fa-chevron-right"></i> Research</a></li><li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul class="footer-contact-info"><li><i class="fas fa-user"></i> <span class="team-credit" data-i18n="con_name">Omar Hany &amp; Adam Hany</span></li><li><i class="fas fa-school"></i> <span data-i18n="con_school">El-Ekhlas Official Language School</span></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span data-i18n="footer_copy">© 2026 Smart Green Hydrogen. El-Ekhlas Official Language School.</span></div>
+  </div>
+</footer>
+
+<button id="back-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/language.js"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/firebase.js"></script>
+<script src="js/esp32.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+  // Connect bottom export button
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('export-csv-bottom')?.addEventListener('click', () => {
+      document.getElementById('export-csv')?.click();
+    });
+  });
+</script>
+</body>
+</html>
+
+
+

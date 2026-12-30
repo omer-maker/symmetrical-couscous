@@ -1,0 +1,578 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Smart Green Hydrogen Research – Full scientific paper including abstract, methodology, results, and conclusions." />
+  <title>Research | Smart Green Hydrogen</title>
+  <link rel="icon" type="image/png" href="LOGO/main-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .research-section { padding: 3rem 0 5rem; }
+    .research-layout { display: grid; grid-template-columns: 260px 1fr; gap: 2.5rem; align-items: start; }
+    /* Sticky sidebar TOC */
+    .research-toc {
+      position: sticky;
+      top: 90px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .research-toc h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .toc-links { display: flex; flex-direction: column; gap: 0.25rem; }
+    .toc-links a {
+      font-size: 0.85rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      color: var(--text-muted);
+      transition: var(--transition);
+      border-left: 3px solid transparent;
+    }
+    .toc-links a:hover, .toc-links a.active {
+      color: var(--primary);
+      background: rgba(0,200,83,0.08);
+      border-left-color: var(--primary);
+    }
+    /* Research content */
+    .research-content { min-width: 0; }
+    .research-section-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 90px;
+    }
+    .research-section-block h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .research-section-block h2 .sec-num {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .research-section-block p { margin-bottom: 0.75rem; }
+    .research-section-block ul { padding-left: 1.25rem; }
+    .research-section-block li { margin-bottom: 0.4rem; font-size: 0.9rem; color: var(--text-muted); }
+    .research-section-block strong { color: var(--text-main); }
+    .hypothesis-box {
+      background: linear-gradient(135deg, rgba(0,200,83,0.08), rgba(0,229,255,0.05));
+      border: 1px solid rgba(0,200,83,0.2);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin: 1rem 0;
+      font-style: italic;
+    }
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    .material-item {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.85rem;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .material-item i { color: var(--primary); font-size: 0.8rem; }
+    .download-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .poster-display { margin: 0; }
+    .poster-open {
+      display: block;
+      position: relative;
+      width: 100%;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-main);
+      cursor: zoom-in;
+    }
+    .poster-preview {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.2s ease;
+    }
+    .poster-open:hover .poster-preview { transform: scale(1.015); }
+    .poster-open-hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+    }
+    .poster-caption { padding-top: 1rem; }
+    .poster-section { padding-bottom: 6rem; }
+    .poster-caption-title {
+      display: block;
+      direction: ltr;
+      text-align: center;
+      unicode-bidi: embed;
+      font-size: 1.05rem;
+    }
+    .poster-caption-note {
+      margin: 0.5rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: start;
+    }
+    .poster-dialog {
+      width: min(96vw, 1400px);
+      max-width: 96vw;
+      max-height: 94vh;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      background: transparent;
+      color: var(--text-main);
+    }
+    .poster-dialog::backdrop { background: rgba(0, 0, 0, 0.9); }
+    .poster-dialog-panel {
+      display: flex;
+      width: 100%;
+      max-height: 94vh;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-lg);
+    }
+    .poster-toolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .poster-toolbar h2 {
+      margin: 0;
+      margin-inline-end: auto;
+      font-size: 1rem;
+    }
+    .poster-lightbox-viewport {
+      display: flex;
+      min-height: 0;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      padding: 0.5rem;
+      border-radius: var(--radius-md);
+      background: #080b10;
+    }
+    .poster-lightbox-image {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      max-height: calc(94vh - 10rem);
+      margin: auto;
+      object-fit: contain;
+      transition: width 0.15s ease;
+    }
+    .poster-dialog-panel:fullscreen {
+      width: 100vw;
+      height: 100vh;
+      max-height: 100vh;
+      border: 0;
+      border-radius: 0;
+    }
+    .poster-dialog-panel:fullscreen .poster-lightbox-viewport { height: calc(100vh - 5rem); }
+    .poster-dialog-panel:fullscreen .poster-lightbox-image { max-height: calc(100vh - 8rem); }
+    .poster-fullscreen-status {
+      min-height: 1.2em;
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+    [dir="rtl"] .poster-caption-note { text-align: right; }
+    [dir="rtl"] .poster-toolbar { direction: rtl; }
+    @media(max-width:900px) {
+      .research-layout { grid-template-columns: 1fr; }
+      .research-toc { position: static; }
+    }
+    @media(max-width:600px) {
+      .poster-dialog-panel { padding: 0.65rem; }
+      .poster-toolbar { justify-content: flex-start; }
+      .poster-toolbar h2 { width: 100%; }
+      .poster-toolbar .btn { flex: 1 1 auto; }
+    }
+  </style>
+
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:title" content="Smart Green Hydrogen" />
+  <meta property="og:description" content="Clean Energy for a Better Future — Using IoT and live telemetry to monitor green hydrogen production safely." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+
+</head>
+<body>
+<div id="loading-screen" aria-hidden="true"><div class="loading-logo"><img src="LOGO/main-logo.png" alt="Loading Logo" style="height: 80px; width: auto;" /></div><div class="loading-text">Smart Green Hydrogen</div><div class="loading-bar"><div class="loading-bar-fill"></div></div></div>
+
+<nav id="main-nav">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo" style="display: flex; align-items: center;">
+      <img src="LOGO/main-logo.png" alt="Smart Green Hydrogen Logo" style="height: 55px; width: auto; margin-right: 10px;" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="about.html" data-i18n="nav_about">About</a></li>
+      <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+      <li><a href="components.html" data-i18n="nav_components">Components</a></li>
+      <li><a href="research.html" class="active" data-i18n="nav_research">Research</a></li>
+      <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button class="nav-btn lang-btn" id="lang-toggle" aria-label="Switch Language">AR</button>
+      <button class="nav-btn" id="theme-toggle" aria-label="Toggle Dark Mode"><i class="fas fa-moon theme-icon"></i></button>
+      <button class="hamburger" id="hamburger-btn" aria-label="Open Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div id="mobile-nav-menu">
+  <a href="index.html"><i class="fas fa-home"></i> <span data-i18n="nav_home">Home</span></a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> <span data-i18n="nav_about">About</span></a>
+  <a href="dashboard.html"><i class="fas fa-gauge-high"></i> <span data-i18n="nav_dashboard">Dashboard</span></a>
+  <a href="components.html"><i class="fas fa-microchip"></i> <span data-i18n="nav_components">Components</span></a>
+  <a href="research.html" class="active"><i class="fas fa-flask"></i> <span data-i18n="nav_research">Research</span></a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> <span data-i18n="nav_contact">Contact</span></a>
+</div>
+
+<div class="page-content">
+  <div class="page-banner">
+    <h1><i class="fas fa-flask" style="color:var(--primary)"></i> <span data-i18n="res_title">Project Research</span></h1>
+    <p>Full scientific research paper for the science fair</p>
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Research</span></div>
+  </div>
+
+  <section class="research-section">
+    <div class="container">
+      <div class="research-layout">
+
+        <!-- Sidebar TOC -->
+        <aside class="research-toc animate-on-scroll">
+          <h4><i class="fas fa-list"></i> Contents</h4>
+          <div class="toc-links">
+            <a href="#poster" data-i18n="poster_toc">ISEF Poster</a>
+            <a href="#abstract">Abstract</a>
+            <a href="#problem">Problem Statement</a>
+            <a href="#objectives">Objectives</a>
+            <a href="#hypothesis">Hypothesis</a>
+            <a href="#materials">Materials</a>
+            <a href="#methodology">Methodology</a>
+            <a href="#results">Expected Outcomes</a>
+            <a href="#future">Future Work</a>
+            <a href="#conclusion">Conclusion</a>
+            <a href="#references">References</a>
+          </div>
+          <div class="download-btns" style="flex-direction:column;margin-top:1.5rem;">
+            <a href="#abstract" onclick="event.preventDefault(); window.print();" class="btn btn-primary btn-sm btn-ripple" id="btn-download-research">
+              <i class="fas fa-file-pdf"></i> <span data-i18n="res_download">Print / Save PDF</span>
+            </a>
+            <a href="dashboard.html" class="btn btn-outline btn-sm btn-ripple" id="btn-download-pres">
+              <i class="fas fa-gauge-high"></i> <span data-i18n="res_pres">View Live Dashboard</span>
+            </a>
+          </div>
+        </aside>
+
+        <!-- Main Research Content -->
+        <main class="research-content">
+
+          <!-- Title Block -->
+          <div class="research-section-block" style="background:linear-gradient(135deg,#0d1b2a,#1a3a2a);border-color:rgba(0,200,83,0.2);">
+            <h1 style="color:#fff;font-size:1.4rem;border:none;padding:0;margin:0 0 0.75rem;">Smart Green Hydrogen: IoT-Based Production Monitoring System</h1>
+            <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;margin:0;">
+              A Science Fair Project &nbsp;|&nbsp; Category: Energy<br/>
+              <span class="team-credit" data-i18n="con_name">Omar Hany &amp; Adam Hany</span> &nbsp;&middot;&nbsp; <span data-i18n="con_school">El-Ekhlas Official Language School</span> &nbsp;&middot;&nbsp; 2026
+            </p>
+          </div>
+
+          <!-- ISEF Poster -->
+          <section class="research-section-block poster-section" id="poster" aria-labelledby="poster-title">
+            <h2 id="poster-title"><span class="sec-num"><i class="fas fa-image"></i></span><span data-i18n="poster_section">ISEF Poster</span></h2>
+            <figure class="poster-display">
+              <button class="poster-open" id="poster-open" type="button" aria-haspopup="dialog">
+                <img class="poster-preview" src="assets/ISEF%20%281%29.jpg" alt="HYDROFARM ISEF project poster with research notes and charts" loading="lazy" />
+                <span class="poster-open-hint"><i class="fas fa-magnifying-glass-plus" aria-hidden="true"></i><span data-i18n="poster_open">Open poster to zoom</span></span>
+              </button>
+              <figcaption class="poster-caption">
+                <strong class="poster-caption-title">Smart Green Hydrogen — <span class="team-credit">Omar Hany &amp; Adam Hany</span></strong>
+                <p class="poster-caption-note" data-i18n="poster_hardware_note">Poster artwork is shown for research context. The active monitored build uses ESP32, MQ-8, MQ-5, PIR, and an active-low flame sensor.</p>
+              </figcaption>
+            </figure>
+          </section>
+
+          <dialog class="poster-dialog" id="poster-dialog" aria-labelledby="poster-dialog-title">
+            <div class="poster-dialog-panel">
+              <div class="poster-toolbar">
+                <h2 id="poster-dialog-title" data-i18n="poster_preview">Poster Preview</h2>
+                <button class="btn btn-outline btn-sm" id="poster-zoom-out" type="button"><i class="fas fa-minus" aria-hidden="true"></i> <span data-i18n="poster_zoom_out">Zoom out</span></button>
+                <button class="btn btn-outline btn-sm" id="poster-zoom-reset" type="button"><i class="fas fa-rotate-left" aria-hidden="true"></i> <span data-i18n="poster_zoom_reset">Reset zoom</span></button>
+                <button class="btn btn-outline btn-sm" id="poster-zoom-in" type="button"><i class="fas fa-plus" aria-hidden="true"></i> <span data-i18n="poster_zoom_in">Zoom in</span></button>
+                <button class="btn btn-outline btn-sm" id="poster-fullscreen" type="button" aria-pressed="false"><i class="fas fa-expand" aria-hidden="true"></i> <span data-i18n="poster_fullscreen">Fullscreen</span></button>
+                <button class="btn btn-primary btn-sm" id="poster-close" type="button"><i class="fas fa-xmark" aria-hidden="true"></i> <span data-i18n="poster_close">Close</span></button>
+              </div>
+              <div class="poster-lightbox-viewport">
+                <img class="poster-lightbox-image" id="poster-lightbox-image" src="assets/ISEF%20%281%29.jpg" alt="HYDROFARM ISEF poster enlarged for inspection" />
+              </div>
+              <p class="poster-fullscreen-status" id="poster-fullscreen-status" role="status" aria-live="polite"></p>
+            </div>
+          </dialog>
+
+          <!-- Abstract -->
+          <div class="research-section-block" id="abstract">
+            <h2><span class="sec-num">1</span> Abstract</h2>
+            <p>This project investigates the design and implementation of a smart green hydrogen production system using water electrolysis. The system employs an ESP32 microcontroller to monitor safety-critical parameters in real time, including hydrogen gas concentration (MQ-8 sensor), combustible gas presence (MQ-5 sensor), perimeter motion (PIR sensor), and fire/flame detection.</p>
+            <p>Sensor data is transmitted wirelessly via WiFi to Google Firebase Realtime Database and visualized through a web dashboard featuring live charts, safety alerts, and historical data logging.</p>
+            <p><strong>Keywords:</strong> Green hydrogen, electrolysis, ESP32, IoT, Firebase, safety monitoring, clean energy</p>
+          </div>
+
+          <!-- Problem Statement -->
+          <div class="research-section-block" id="problem">
+            <h2><span class="sec-num">2</span> Problem Statement</h2>
+            <p>Global energy consumption continues to rise while fossil fuel reserves decline. The burning of fossil fuels accounts for approximately <strong>75% of global greenhouse gas emissions</strong>, contributing significantly to climate change and air pollution.</p>
+            <p>Green hydrogen — produced through water electrolysis using renewable electricity — represents a promising zero-emission alternative. However, current challenges include:</p>
+            <ul>
+              <li>High cost of industrial-scale green hydrogen production equipment</li>
+              <li>Lack of accessible, affordable monitoring systems for small-scale setups</li>
+              <li>Safety risks from hydrogen gas leaks (flammable at 4–75% concentration in air)</li>
+              <li>Limited public awareness and educational tools about hydrogen energy</li>
+            </ul>
+            <p>This project addresses these challenges by demonstrating a low-cost, IoT-enabled green hydrogen production and monitoring system suitable for educational and experimental use.</p>
+          </div>
+
+          <!-- Objectives -->
+          <div class="research-section-block" id="objectives">
+            <h2><span class="sec-num">3</span> Objectives</h2>
+            <ul>
+              <li>✅ Design and build a functional water electrolysis cell for hydrogen production</li>
+              <li>✅ Integrate an ESP32 microcontroller with multiple safety sensors</li>
+              <li>✅ Establish a real-time data pipeline from sensors to Firebase cloud database</li>
+              <li>✅ Develop a web-based dashboard for live sensor visualization</li>
+              <li>✅ Implement automatic safety alerts and emergency shutdown systems</li>
+              <li>✅ Provide bilingual (Arabic/English) access to monitoring data</li>
+              <li>✅ Demonstrate the educational potential of IoT in clean energy monitoring</li>
+            </ul>
+          </div>
+
+          <!-- Hypothesis -->
+          <div class="research-section-block" id="hypothesis">
+            <h2><span class="sec-num">4</span> Hypothesis</h2>
+            <div class="hypothesis-box">
+              <p><strong>Primary Hypothesis:</strong> If an ESP32 microcontroller continuously monitors hydrogen concentration, combustible gas, motion, and flame sensors during electrolysis, then it will detect unsafe conditions and trigger real-time dashboard alerts.</p>
+            </div>
+            <div class="hypothesis-box">
+              <p><strong>Secondary Hypothesis:</strong> If sensor telemetry is streamed to Firebase Realtime Database, then the web dashboard will process each update as it arrives and reflect live system state and threshold crossings.</p>
+            </div>
+          </div>
+
+          <!-- Materials -->
+          <div class="research-section-block" id="materials">
+            <h2><span class="sec-num">5</span> Materials & Equipment</h2>
+            <div class="materials-grid">
+              <div class="material-item"><i class="fas fa-check"></i> ESP32 Development Board</div>
+              <div class="material-item"><i class="fas fa-check"></i> MQ-8 Hydrogen Sensor</div>
+              <div class="material-item"><i class="fas fa-check"></i> MQ-5 Gas Sensor</div>
+              <div class="material-item"><i class="fas fa-check"></i> PIR Motion Sensor</div>
+              <div class="material-item"><i class="fas fa-check"></i> Flame Infrared Sensor</div>
+              <div class="material-item"><i class="fas fa-check"></i> Stainless Steel Electrodes (×2)</div>
+              <div class="material-item"><i class="fas fa-check"></i> Sodium Hydroxide (NaOH)</div>
+              <div class="material-item"><i class="fas fa-check"></i> Distilled Water (500ml)</div>
+              <div class="material-item"><i class="fas fa-check"></i> 12V DC Power Supply</div>
+              <div class="material-item"><i class="fas fa-check"></i> Breadboard & Jumper Wires</div>
+              <div class="material-item"><i class="fas fa-check"></i> USB Cable (Programming)</div>
+              <div class="material-item"><i class="fas fa-check"></i> Computer with Arduino IDE</div>
+            </div>
+            <div class="alert alert-info mt-2">
+              <i class="fas fa-info-circle info"></i>
+              <div>Total estimated cost: <strong>~$25–40 USD</strong> — making this accessible for student researchers worldwide.</div>
+            </div>
+          </div>
+
+          <!-- Methodology -->
+          <div class="research-section-block" id="methodology">
+            <h2><span class="sec-num">6</span> Methodology</h2>
+            <p>The project followed a structured engineering design process over 10 weeks:</p>
+
+            <h3 style="font-size:1rem;margin:1rem 0 0.5rem;color:var(--primary);">Phase 1: Electrolysis Setup</h3>
+            <ul>
+              <li>Prepared 500ml of distilled water with 5g of NaOH electrolyte (1% solution)</li>
+              <li>Mounted two stainless steel electrodes 3cm apart in a sealed container with gas collection ports</li>
+              <li>Connected to 12V DC power supply</li>
+              <li>Verified hydrogen production by bubble observation at cathode</li>
+            </ul>
+
+            <h3 style="font-size:1rem;margin:1rem 0 0.5rem;color:var(--primary);">Phase 2: Sensor Integration</h3>
+            <ul>
+              <li>Connected all active sensors to ESP32 (see Components page for pin mapping)</li>
+              <li>Allowed MQ sensors to preheat before taking baseline readings</li>
+              <li>Calibrated MQ-8 and MQ-5 baseline thresholds in clean air</li>
+              <li>Tested PIR motion detection and flame sensor response (GPIO 33 Active-LOW)</li>
+            </ul>
+
+            <h3 style="font-size:1rem;margin:1rem 0 0.5rem;color:var(--primary);">Phase 3: Software Development</h3>
+            <ul>
+              <li>Programmed ESP32 using Arduino IDE with Firebase ESP32 Client library</li>
+              <li>Implemented sensor sampling on the ESP32 with threshold checking</li>
+              <li>Configured SAFE, WARNING, and DANGER state classification</li>
+              <li>Integrated Firebase Realtime Database for live cloud data transmission</li>
+            </ul>
+
+            <h3 style="font-size:1rem;margin:1rem 0 0.5rem;color:var(--primary);">Phase 4: Dashboard Development</h3>
+            <ul>
+              <li>Built web dashboard using HTML5, CSS3, JavaScript, and Chart.js</li>
+              <li>Implemented real-time Firebase listeners for live data display</li>
+              <li>Added Arabic/English bilingual support and dark/light mode</li>
+              <li>Tested across Chrome, Firefox, and mobile browsers</li>
+            </ul>
+          </div>
+
+          <!-- Expected Outcomes -->
+          <div class="research-section-block" id="results">
+            <h2><span class="sec-num">7</span> Observations &amp; System Results</h2>
+            <p>Observed behavior of the active hardware and telemetry pipeline:</p>
+
+            <div class="grid-2" style="gap:1rem;margin:1rem 0;">
+              <div class="card" style="padding:1.25rem;border-left:3px solid var(--primary);">
+                <h4 style="font-size:0.9rem;margin-bottom:0.5rem;color:var(--primary);">H₂ Production &amp; Sensing</h4>
+                <p style="font-size:0.85rem;">The electrolysis cell produced steady hydrogen gas bubbles, detected by the MQ-8 sensor with real-time ADC telemetry.</p>
+              </div>
+              <div class="card" style="padding:1.25rem;border-left:3px solid var(--warning);">
+                <h4 style="font-size:0.9rem;margin-bottom:0.5rem;color:var(--warning);">MQ-8 &amp; MQ-5 Thresholds</h4>
+                <p style="font-size:0.85rem;">Calibrated 12-bit ADC thresholds: MQ-8 (warn &ge; 2800, danger &ge; 3600) and MQ-5 (warn &ge; 1400, danger &ge; 2400).</p>
+              </div>
+              <div class="card" style="padding:1.25rem;border-left:3px solid var(--danger);">
+                <h4 style="font-size:0.9rem;margin-bottom:0.5rem;color:var(--danger);">Safety &amp; Flame Detection</h4>
+                <p style="font-size:0.85rem;">PIR motion and GPIO 33 Active-LOW flame detection trigger immediate state transitions and dashboard alerts.</p>
+              </div>
+              <div class="card" style="padding:1.25rem;border-left:3px solid var(--secondary-light);">
+                <h4 style="font-size:0.9rem;margin-bottom:0.5rem;color:var(--secondary-light);">Realtime Telemetry</h4>
+                <p style="font-size:0.85rem;">Firebase Realtime Database delivers each telemetry event as it arrives; alert state changes are handled immediately.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Future Work -->
+          <div class="research-section-block" id="future">
+            <h2><span class="sec-num">8</span> Future Work</h2>
+            <ul>
+              <li><strong>Solar Integration:</strong> Connect the electrolysis cell directly to a solar panel to create a fully off-grid green hydrogen production system</li>
+              <li><strong>Trend Analysis:</strong> Analyze sensor history to identify changes before readings reach safety thresholds</li>
+              <li><strong>Hydrogen Storage:</strong> Add a pressurized tank with pressure sensors to store and quantify produced hydrogen</li>
+              <li><strong>Flow Rate Sensor:</strong> Install a gas flow meter to precisely measure hydrogen production rate</li>
+              <li><strong>Fuel Cell Integration:</strong> Connect a PEM fuel cell to use produced hydrogen to generate electricity, creating a complete cycle</li>
+              <li><strong>Mobile App:</strong> Develop a Flutter mobile application for smartphone monitoring with push notifications</li>
+            </ul>
+          </div>
+
+          <!-- Conclusion -->
+          <div class="research-section-block" id="conclusion">
+            <h2><span class="sec-num">9</span> Conclusion</h2>
+            <p>This project demonstrates that an accessible, IoT-based green hydrogen production and safety monitoring system can be built using an ESP32 microcontroller, gas and flame sensors, and cloud telemetry.</p>
+            <p>By subscribing to Firebase Realtime Database updates and classifying system states on the web dashboard as each update arrives, the platform provides clear, real-time visibility into electrolysis safety.</p>
+            <div class="alert alert-success mt-2">
+              <i class="fas fa-circle-check success"></i>
+              <strong>Summary:</strong> The smart monitoring system is operational, affordable, and ready for further engineering development.
+            </div>
+          </div>
+
+          <!-- References -->
+          <div class="research-section-block" id="references">
+            <h2><span class="sec-num">10</span> References</h2>
+            <ol style="padding-left:1.25rem;display:flex;flex-direction:column;gap:0.5rem;">
+              <li style="font-size:0.85rem;color:var(--text-muted);">International Energy Agency (2019). <em>The Future of Hydrogen: Seizing Today's Opportunities.</em> IEA, Paris.</li>
+              <li style="font-size:0.85rem;color:var(--text-muted);">Carmo, M., Fritz, D.L., Mergel, J., & Stolten, D. (2013). A comprehensive review on PEM water electrolysis. <em>International Journal of Hydrogen Energy, 38</em>(12), 4901-4934.</li>
+              <li style="font-size:0.85rem;color:var(--text-muted);">Espressif Systems (2023). <em>ESP32 Technical Reference Manual.</em> Retrieved from espressif.com</li>
+              <li style="font-size:0.85rem;color:var(--text-muted);">Google Firebase Documentation (2023). <em>Firebase Realtime Database Guide.</em> Retrieved from firebase.google.com</li>
+              <li style="font-size:0.85rem;color:var(--text-muted);">Zheng, J., et al. (2012). Progress in high pressure gaseous hydrogen storage technologies. <em>International Journal of Hydrogen Energy, 37</em>(2), 1048-1057.</li>
+              <li style="font-size:0.85rem;color:var(--text-muted);">IPCC (2022). <em>Climate Change 2022: Impacts, Adaptation and Vulnerability.</em> Cambridge University Press.</li>
+            </ol>
+          </div>
+
+          <!-- Download Buttons -->
+          <div class="download-btns">
+            <a href="#abstract" onclick="event.preventDefault(); window.print();" class="btn btn-primary btn-lg btn-ripple" id="download-research-bottom">
+              <i class="fas fa-file-pdf"></i> <span data-i18n="res_download">Print / Save PDF</span>
+            </a>
+            <a href="dashboard.html" class="btn btn-outline btn-lg btn-ripple" id="download-pres-bottom">
+              <i class="fas fa-gauge-high"></i> <span data-i18n="res_pres">View Live Dashboard</span>
+            </a>
+          </div>
+
+        </main><!-- /research-content -->
+      </div><!-- /research-layout -->
+    </div><!-- /container -->
+  </section>
+</div>
+
+<footer id="main-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-logo"><img src="LOGO/main-logo.png" alt="Smart Green Hydrogen Logo" style="height: 55px; width: auto;" /></div><p><span data-i18n="footer_desc_prefix">A student science project by</span> <span class="team-credit">Omar Hany &amp; Adam Hany</span> <span data-i18n="footer_desc_suffix">exploring the production and monitoring of green hydrogen using IoT.</span></p></div>
+      <div class="footer-col"><h4>Pages</h4><ul class="footer-links"><li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li><li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li><li><a href="dashboard.html"><i class="fas fa-chevron-right"></i> Dashboard</a></li></ul></div>
+      <div class="footer-col"><h4>More</h4><ul class="footer-links"><li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li></ul></div>
+      <div class="footer-col"><h4 data-i18n="footer_contact">Contact</h4><ul class="footer-contact-info"><li><i class="fas fa-user"></i> <span class="team-credit" data-i18n="con_name">Omar Hany &amp; Adam Hany</span></li><li><i class="fas fa-school"></i> <span data-i18n="con_school">El-Ekhlas Official Language School</span></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span data-i18n="footer_copy">© 2026 Smart Green Hydrogen. El-Ekhlas Official Language School.</span></div>
+  </div>
+</footer>
+<button id="back-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<button id="chat-fab" aria-label="Open Hydrogen Assistant"><i class="fas fa-robot"></i></button>
+<div id="chat-window" class="chat-window"><div class="chat-header"><i class="fas fa-robot"></i><div><h4>Hydrogen Assistant</h4></div><button id="chat-close" style="margin-left:auto;background:none;color:#fff;cursor:pointer;"><i class="fas fa-times"></i></button></div><div id="chat-messages" class="chat-messages" aria-live="polite"></div><div class="chat-input-area"><input type="text" id="chat-input" placeholder="Ask about the project..." autocomplete="off" /><button id="chat-send"><i class="fas fa-paper-plane"></i></button></div></div>
+
+<script src="js/language.js"></script>
+<script src="js/main.js"></script>
+<script src="js/poster.js"></script>
+<script>
+  // Highlight TOC active section on scroll
+  const sections = document.querySelectorAll('.research-section-block');
+  const tocLinks = document.querySelectorAll('.toc-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY + 100 >= sec.offsetTop) current = '#' + sec.id;
+    });
+    tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === current));
+  }, { passive: true });
+</script>
+</body>
+</html>
+
+
+

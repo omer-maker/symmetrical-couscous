@@ -1,0 +1,375 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Smart Green Hydrogen – What is green hydrogen, why it matters, our problem statement, objectives, and environmental impact." />
+  <title>About | Smart Green Hydrogen</title>
+  <link rel="icon" type="image/png" href="LOGO/main-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <style>
+    /* ── About-specific styles ─────────────────── */
+    .about-section { padding: 5rem 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 5rem; }
+    .about-grid.reverse { direction: rtl; }
+    .about-grid.reverse > * { direction: ltr; }
+    [dir="rtl"] .about-grid.reverse { direction: ltr; }
+    [dir="rtl"] .about-grid.reverse > * { direction: rtl; }
+    .about-text .section-tag { margin-bottom: 0.75rem; display: inline-block; }
+    .about-text h2 { font-size: 2rem; margin-bottom: 1rem; }
+    .about-text p  { margin-bottom: 1rem; }
+    .about-visual {
+      background: linear-gradient(135deg,#0d2a1a,#1a3a2a);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      border: 1px solid rgba(0,200,83,0.2);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 280px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-visual::before {
+      content: '';
+      position: absolute;
+      top: -40%; right: -20%;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(0,200,83,0.12), transparent 70%);
+      border-radius: 50%;
+    }
+    .about-visual-icon { font-size: 3.5rem; color: var(--primary); margin-bottom: 1rem; position: relative; z-index: 1; }
+    .about-visual h3 { color: #fff; font-size: 1.2rem; position: relative; z-index: 1; }
+    .about-visual p  { color: rgba(255,255,255,0.6); font-size: 0.9rem; position: relative; z-index: 1; margin-top: 0.5rem; }
+
+    /* Impact cards */
+    .impact-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+    .impact-card { text-align: center; padding: 2rem; }
+    .impact-card .impact-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 1rem;
+    }
+    .impact-card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+
+    /* Objectives list */
+    .objectives-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; }
+    .objectives-list li {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      padding: 0.875rem 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+    .objectives-list li:hover { border-color: var(--primary); transform: translateX(4px); }
+    [dir="rtl"] .objectives-list li:hover { transform: translateX(-4px); }
+    .objectives-list li i { color: var(--primary); margin-top: 2px; flex-shrink: 0; }
+
+    /* Timeline section */
+    .timeline-section { padding: 5rem 0; background: var(--bg-card); }
+
+    @media(max-width:768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-grid.reverse { direction: ltr; }
+      .impact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:title" content="Smart Green Hydrogen" />
+  <meta property="og:description" content="Clean Energy for a Better Future — Using IoT and live telemetry to monitor green hydrogen production safely." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+
+</head>
+<body>
+
+<!-- Loading -->
+<div id="loading-screen" aria-hidden="true">
+  <div class="loading-logo"><img src="LOGO/main-logo.png" alt="Loading Logo" style="height: 80px; width: auto;" /></div>
+  <div class="loading-text">Smart Green Hydrogen</div>
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+</div>
+
+<!-- Nav -->
+<nav id="main-nav">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo" style="display: flex; align-items: center;">
+      <img src="LOGO/main-logo.png" alt="Smart Green Hydrogen Logo" style="height: 55px; width: auto; margin-right: 10px;" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="about.html" class="active" data-i18n="nav_about">About</a></li>
+      <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+      <li><a href="components.html" data-i18n="nav_components">Components</a></li>
+      <li><a href="research.html" data-i18n="nav_research">Research</a></li>
+      <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button class="nav-btn lang-btn" id="lang-toggle" aria-label="Switch Language">AR</button>
+      <button class="nav-btn" id="theme-toggle" aria-label="Toggle Dark Mode"><i class="fas fa-moon theme-icon"></i></button>
+      <button class="hamburger" id="hamburger-btn" aria-label="Open Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div id="mobile-nav-menu">
+  <a href="index.html"><i class="fas fa-home"></i> <span data-i18n="nav_home">Home</span></a>
+  <a href="about.html" class="active"><i class="fas fa-info-circle"></i> <span data-i18n="nav_about">About</span></a>
+  <a href="dashboard.html"><i class="fas fa-gauge-high"></i> <span data-i18n="nav_dashboard">Dashboard</span></a>
+  <a href="components.html"><i class="fas fa-microchip"></i> <span data-i18n="nav_components">Components</span></a>
+  <a href="research.html"><i class="fas fa-flask"></i> <span data-i18n="nav_research">Research</span></a>
+  <a href="contact.html"><i class="fas fa-envelope"></i> <span data-i18n="nav_contact">Contact</span></a>
+</div>
+
+<div class="page-content">
+
+  <!-- Page Banner -->
+  <div class="page-banner">
+    <h1><i class="fas fa-info-circle" style="color:var(--primary)"></i> About the Project</h1>
+    <p>Learn about green hydrogen, our goals, and our approach</p>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>About</span>
+    </div>
+  </div>
+
+  <div class="about-section">
+    <div class="container">
+
+      <!-- What is Green Hydrogen -->
+      <div class="about-grid animate-on-scroll">
+        <div class="about-text">
+          <span class="section-tag" data-i18n="about_what_h2">What is Green Hydrogen?</span>
+          <h2>Hydrogen from Electrolysis</h2>
+          <p>Green hydrogen is hydrogen gas (H₂) produced through a process called <strong>electrolysis</strong> — splitting water molecules (H₂O) into hydrogen and oxygen using electricity from renewable energy sources like solar or wind power.</p>
+          <p>When powered by renewable electricity, electrolysis can reduce production emissions compared with fossil-based routes. Its full lifecycle impact depends on the electricity source, equipment, and supply chain.</p>
+          <p>Fuel cells convert hydrogen into electricity and water at the point of use. Combustion can also produce nitrogen oxides depending on operating conditions.</p>
+          <div class="alert alert-success mt-2">
+            <i class="fas fa-circle-check success"></i>
+            <div><strong>Key Equation:</strong> 2H₂O → 2H₂ + O₂ (powered by renewable electricity)</div>
+          </div>
+        </div>
+        <div class="about-visual animate-on-scroll delay-2">
+          <div class="about-visual-icon"><i class="fas fa-atom" style="animation:spin 4s linear infinite;display:inline-block;"></i></div>
+          <h3>H₂ — Hydrogen</h3>
+          <p>Hydrogen can be a lower-emission energy carrier when produced with renewable electricity; its full lifecycle impact depends on the source and equipment.</p>
+          <div style="display:flex;gap:1.5rem;margin-top:1.5rem;justify-content:center;flex-wrap:wrap;">
+            <div style="text-align:center;"><span style="font-size:1.4rem;font-weight:800;color:#69f0ae;display:block;">1</span><span style="color:rgba(255,255,255,0.6);font-size:0.8rem;">Atomic number</span></div>
+            <div style="text-align:center;"><span style="font-size:1.4rem;font-weight:800;color:#69f0ae;display:block;">1.008</span><span style="color:rgba(255,255,255,0.6);font-size:0.8rem;">Atomic mass</span></div>
+            <div style="text-align:center;"><span style="font-size:1.4rem;font-weight:800;color:#69f0ae;display:block;">120</span><span style="color:rgba(255,255,255,0.6);font-size:0.8rem;">MJ/kg energy</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Important -->
+      <div class="about-grid reverse animate-on-scroll">
+        <div class="about-visual animate-on-scroll delay-1">
+          <div class="about-visual-icon"><i class="fas fa-globe-americas" style="color:#90caf9;"></i></div>
+          <h3>Global Energy Crisis</h3>
+          <p>Fossil fuels cause 75% of global greenhouse gas emissions. Green hydrogen offers a zero-emission alternative that can power everything from cars to entire cities.</p>
+        </div>
+        <div class="about-text">
+          <span class="section-tag" data-i18n="about_why_h2">Why is it Important?</span>
+          <h2>A Solution to Climate Change</h2>
+          <p>The world faces a climate emergency. Burning fossil fuels releases CO₂ and other greenhouse gases that warm the planet. Green hydrogen can replace fossil fuels in many applications where direct electrification is difficult.</p>
+          <p>Countries around the world are investing billions in green hydrogen infrastructure because it is:</p>
+          <ul class="objectives-list">
+            <li><i class="fas fa-check-circle"></i> Completely carbon-free when produced from renewables</li>
+            <li><i class="fas fa-check-circle"></i> Storable and transportable as a fuel</li>
+            <li><i class="fas fa-check-circle"></i> Usable for heavy industry, shipping, aviation, and heating</li>
+            <li><i class="fas fa-check-circle"></i> Compatible with existing energy infrastructure</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Problem Statement -->
+      <div class="card animate-on-scroll mb-4" style="padding:2.5rem;border-left:4px solid var(--primary);">
+        <h2 style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+          <span style="width:44px;height:44px;background:rgba(0,200,83,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--primary);"><i class="fas fa-exclamation-triangle"></i></span>
+          <span data-i18n="about_prob">Problem Statement</span>
+        </h2>
+        <p>Traditional energy sources (coal, oil, natural gas) are running out and causing severe environmental damage. Many communities lack access to affordable, clean energy. Small-scale green hydrogen production is not yet widely accessible, and current monitoring systems are expensive and complicated.</p>
+        <p class="mt-2"><strong>Our project addresses this by</strong> building a low-cost, smart green hydrogen production system that uses an ESP32 microcontroller to monitor safety in real time and share data through Firebase — making the technology accessible and transparent.</p>
+      </div>
+
+      <!-- Objectives -->
+      <div class="about-grid animate-on-scroll">
+        <div class="about-text">
+          <span class="section-tag" data-i18n="about_obj">Objectives</span>
+          <h2>What We Set Out to Achieve</h2>
+          <ul class="objectives-list">
+            <li><i class="fas fa-bullseye"></i> Design and build a working green hydrogen electrolysis cell</li>
+            <li><i class="fas fa-bullseye"></i> Integrate ESP32 to read multiple safety sensors simultaneously</li>
+            <li><i class="fas fa-bullseye"></i> Connect the system to Firebase for cloud-based monitoring</li>
+            <li><i class="fas fa-bullseye"></i> Build a professional web dashboard to display live data</li>
+            <li><i class="fas fa-bullseye"></i> Implement automatic safety alarms for gas, flame, and temperature</li>
+            <li><i class="fas fa-bullseye"></i> Make the system educational and easy to understand</li>
+          </ul>
+        </div>
+        <div class="about-visual">
+          <div class="about-visual-icon"><i class="fas fa-chart-line" style="color:#ffb74d;"></i></div>
+          <h3>Project Goal</h3>
+          <p>Demonstrate that green hydrogen production can be safe, monitored, and accessible using affordable IoT technology — and inspire others to explore clean energy.</p>
+        </div>
+      </div>
+
+      <!-- Impact Cards -->
+      <div class="section-header animate-on-scroll mt-4">
+        <h2 class="section-title" data-i18n="about_env">Impact Areas</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="impact-grid">
+        <div class="card impact-card animate-on-scroll delay-1 hover-lift">
+          <div class="impact-icon" style="background:rgba(0,200,83,0.12);color:var(--primary);"><i class="fas fa-tree"></i></div>
+          <h3>Environmental Impact</h3>
+          <p>Zero CO₂ emissions during hydrogen production and use. Helps reduce greenhouse gases and air pollution.</p>
+        </div>
+        <div class="card impact-card animate-on-scroll delay-2 hover-lift">
+          <div class="impact-icon" style="background:rgba(21,101,192,0.12);color:var(--secondary);"><i class="fas fa-dollar-sign"></i></div>
+          <h3>Economic Impact</h3>
+          <p>Low-cost materials (water + electricity). Renewable energy is becoming cheaper every year, making this approach increasingly economical.</p>
+        </div>
+        <div class="card impact-card animate-on-scroll delay-3 hover-lift">
+          <div class="impact-icon" style="background:rgba(255,152,0,0.12);color:var(--warning);"><i class="fas fa-users"></i></div>
+          <h3>Social Impact</h3>
+          <p>Accessible clean energy for communities. This technology could power homes and schools in areas without reliable electricity grids.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Timeline Section -->
+  <section class="timeline-section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2 class="section-title" data-i18n="about_timeline">Project Timeline</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-content">
+            <div class="timeline-date">Week 1–2</div>
+            <h4>Research & Planning</h4>
+            <p>Studied green hydrogen, electrolysis, and IoT systems. Defined objectives and gathered materials.</p>
+          </div>
+          <div class="timeline-dot"><i class="fas fa-search"></i></div>
+          <div class="timeline-empty"></div>
+        </div>
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-empty"></div>
+          <div class="timeline-dot"><i class="fas fa-tools"></i></div>
+          <div class="timeline-content">
+            <div class="timeline-date">Week 3–4</div>
+            <h4>Electrolysis Cell Build</h4>
+            <p>Built the electrolysis cell with stainless steel electrodes in sodium hydroxide solution. Tested H₂ production.</p>
+          </div>
+        </div>
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-content">
+            <div class="timeline-date">Week 5–6</div>
+            <h4>Sensor Integration</h4>
+            <p>Integrated ESP32 telemetry for MQ-8, MQ-5, PIR, and active-low flame sensors; configured live readings and threshold alerts.</p>
+          </div>
+          <div class="timeline-dot"><i class="fas fa-microchip"></i></div>
+          <div class="timeline-empty"></div>
+        </div>
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-empty"></div>
+          <div class="timeline-dot"><i class="fas fa-cloud"></i></div>
+          <div class="timeline-content">
+            <div class="timeline-date">Week 7–8</div>
+            <h4>Firebase & Dashboard</h4>
+            <p>Connected ESP32 to Firebase. Built the web dashboard with live charts and safety alerts.</p>
+          </div>
+        </div>
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-content">
+            <div class="timeline-date">Week 9–10</div>
+            <h4>Testing & Refinement</h4>
+            <p>Tested all safety systems, refined the UI, added Arabic language support, and prepared for the science fair.</p>
+          </div>
+          <div class="timeline-dot"><i class="fas fa-check-circle"></i></div>
+          <div class="timeline-empty"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Future Work -->
+  <section style="padding:5rem 0;">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-tag" data-i18n="about_future">Future Work</span>
+        <h2 class="section-title">What Comes Next?</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card animate-on-scroll delay-1">
+          <div class="feature-icon green"><i class="fas fa-solar-panel"></i></div>
+          <h3>Solar Integration</h3>
+          <p>Connect the electrolysis cell directly to a solar panel to make the system 100% renewable with no grid electricity needed.</p>
+        </div>
+        <div class="feature-card animate-on-scroll delay-2">
+          <div class="feature-icon blue"><i class="fas fa-brain"></i></div>
+          <h3>Sensor Trend Prediction</h3>
+          <p>Use sensor-trend analysis to identify anomalies early and support proactive safety monitoring.</p>
+        </div>
+        <div class="feature-card animate-on-scroll delay-3">
+          <div class="feature-icon teal"><i class="fas fa-gas-pump"></i></div>
+          <h3>Storage System</h3>
+          <p>Add a proper hydrogen storage tank and pressure monitoring to store produced hydrogen for later use as a fuel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-content -->
+
+<!-- Footer (same as index) -->
+<footer id="main-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><img src="LOGO/main-logo.png" alt="Smart Green Hydrogen Logo" style="height: 55px; width: auto;" /></div>
+        <p><span data-i18n="footer_desc_prefix">A student science project by</span> <span class="team-credit">Omar Hany &amp; Adam Hany</span> <span data-i18n="footer_desc_suffix">exploring the production and monitoring of green hydrogen using IoT.</span></p>
+        <div class="footer-social">
+          <a href="mailto:homer8446@gmail.com" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4 data-i18n="footer_pages">Pages</h4><ul class="footer-links"><li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li><li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li><li><a href="dashboard.html"><i class="fas fa-chevron-right"></i> Dashboard</a></li><li><a href="components.html"><i class="fas fa-chevron-right"></i> Components</a></li></ul></div>
+      <div class="footer-col"><h4>More</h4><ul class="footer-links"><li><a href="research.html"><i class="fas fa-chevron-right"></i> Research</a></li><li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li></ul></div>
+      <div class="footer-col"><h4 data-i18n="footer_contact">Contact</h4><ul class="footer-contact-info"><li><i class="fas fa-user"></i> <span class="team-credit" data-i18n="con_name">Omar Hany &amp; Adam Hany</span></li><li><i class="fas fa-school"></i> <span data-i18n="con_school">El-Ekhlas Official Language School</span></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span data-i18n="footer_copy">© 2026 Smart Green Hydrogen. El-Ekhlas Official Language School.</span><span><span data-i18n="footer_made_prefix">Designed with ♥ by</span> <span class="team-credit">Omar Hany &amp; Adam Hany</span></span></div>
+  </div>
+</footer>
+
+<button id="back-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<button id="chat-fab" aria-label="Open Hydrogen Assistant"><i class="fas fa-robot"></i></button>
+<div id="chat-window" class="chat-window">
+  <div class="chat-header"><i class="fas fa-robot"></i><div><h4>Hydrogen Assistant</h4></div><button id="chat-close" style="margin-left:auto;background:none;color:#fff;cursor:pointer;"><i class="fas fa-times"></i></button></div>
+  <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+  <div class="chat-input-area"><input type="text" id="chat-input" placeholder="Ask about the project..." autocomplete="off" /><button id="chat-send"><i class="fas fa-paper-plane"></i></button></div>
+</div>
+
+<script src="js/language.js"></script>
+<script src="js/main.js"></script>
+<script src="js/3d.js"></script>
+</body>
+</html>
+
+
+
